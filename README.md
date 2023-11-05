@@ -9,7 +9,6 @@ A concise description of your project goes here.
 - [Usage](#usage)
 - [Features](#features)
 - [Contributing](#contributing)
-- [License](#license)
 
 ## About
 
@@ -26,3 +25,5 @@ Provide step-by-step instructions on how to install your project. You can use co
 ```bash
 # Example installation commands
 npm install my-project
+
+![Project Logo](./images/logo.png)
