@@ -5,23 +5,31 @@
 #include "my_string.hpp"
 #include "reference_counter.hpp"
 
-my_string::my_string() : data(nullptr)
-{
 
-}
+// Default Constructor
+/*Initialise string with nullptr.*/
+my_string::my_string() : data(nullptr) {}
+
+// Constructor Overload
+/*Allocate memory to 'data' and copy the string 'message' into it.*/
 my_string::my_string(const char *message)
 {
-    data = new char[strlen(message) + 1]; /**/
+    data = new char[strlen(message) + 1]; 
     strcpy(data, message);
 }
 
-// copy constructor
+// Copy Constructor
+/*Create new object from the existing one, and share 
+the 'data' pointer with the source object (Shallow copy).*/
 my_string::my_string(my_string const &other)
 {
     this->data = other.data;
 }
 
-// copy assignment operator
+// Copy Assignment Operator
+/*Copy Assignment Operator for assigning one object to another.
+Check for self-assignment, and then share 'data' 
+pointer with this object (Shallow copy).*/
 my_string &my_string::operator=(my_string const &s)
 {
     if (this != &s)
@@ -31,11 +39,14 @@ my_string &my_string::operator=(my_string const &s)
     return *this;
 }
 
-// destructor
-my_string::~my_string(){
+// Destructor
+/*Destructor for freeing up memory.*/
+my_string::~my_string() {}
 
-}
 
+// getChar function
+/*Function to return character in desired index.
+Check if index out of range and throw an exception if so.*/
 char my_string::getChar(const int i) const
 {
     if (i < 0 || i >= strlen(data))
@@ -45,6 +56,9 @@ char my_string::getChar(const int i) const
     return data[i];
 }
 
+// setChar function
+/*Function to set character to value of 'c' in desired index.
+Check if index out of range and throw an exception if so.*/
 void my_string::setChar(const int i, const char &c)
 {
     if (i < 0 || i >= strlen(data))
@@ -54,6 +68,8 @@ void my_string::setChar(const int i, const char &c)
     data[i] = c;
 }
 
+// print function
+/*Function to print 'data'.*/
 void my_string::print() const
 {
     std::printf("%s", data);

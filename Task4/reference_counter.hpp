@@ -1,34 +1,35 @@
 #pragma once
 
-#include "reference_counter.hpp"
 template <class T>
 class ref_counter
 {
 public:
-    ref_counter() /* Default Constructor*/
+    // Default Constructor
+    /*Initialise string with nullptr
+    and assign refcount to 1.*/
+    ref_counter() : data(nullptr), refcount(new int(1)) {};
+
+    // Constructor Overload 
+    /*Initialize 'data' with the provided pointer
+    and assign it a reference counter.*/
+    ref_counter(T *message) : data(message), refcount(new int(1)) {};
+
+    // Copy Constructor 
+    ref_counter(const ref_counter &other) : data(other.data), refcount(other.refcount) 
     {
-        data = nullptr;
-        refcount = new int(1);
-    };
-
-    ref_counter(T *message) : data(message), refcount(new int(1)) /* Constructor Overload */
-                              {
-
-                              };
-
-    ref_counter(const ref_counter &other) : data(other.data), refcount(other.refcount) /* Copy Constructor */
-    {
-        // this->data = other.data;
-        // this->refcount = other.refcount;
         (*refcount)++;
     };
 
-    ref_counter &operator=(const ref_counter &s) /* Copy Assignment */
+    // Copy Assignment Operator
+    /*Copy Assignment operator for assigning one object to another.
+    check for self-assignemnt, and if not,  then if decrement of 
+    'refcount' is == 0, delete 'data' and 'refcount' of object. Then share
+    'data' pointer with this object (Shallow copy), and increment 'refcount'.*/
+    ref_counter &operator=(const ref_counter &s) 
     {
         if (this != &s)
         {
-            (*refcount)--;
-            if (*refcount == 0)
+            if (--(*refcount) == 0)
             {
                 delete data;
                 delete refcount;
@@ -40,26 +41,34 @@ public:
         return *this;
     };
 
+    // Member Access Operator
+    /*Overload the member access operator '->'.
+    Allows for accessing members of the managed object 
+    through the ref_counter object.*/
     T *operator->() { return data; }
 
-    ~ref_counter() /* Destructor */
+    // Destructor
+    /*/*Destructor for freeing up memory. 
+    Check if he decrement of the refcount is == 0,
+    and if it is at 0, then delete 'data' and the 'refcount' of the object.*/
+    ~ref_counter() 
     {
-        (*refcount)--;
-        if (*refcount == 0)
+        if (--(*refcount) == 0)
         {
             delete data;
             delete refcount;
         }
     };
 
+    // print function
+    /*Function to print 'refcount'.*/
     void print()
     {
         data->print();
-        std::cout << " "
-                  << "[" << *refcount << "]" << std::endl;
-    }
+        std::cout << " " << "[" << *refcount << "]" << std::endl;
+    };
 
 private:
-    T *data;
-    int *refcount;
+    T *data; // Poiner to object
+    int *refcount; // Refcount variable
 };

@@ -5,9 +5,11 @@
 
 int main()
 {
+    // Create a reference counter 's' holding a new 'my_string' object
     ref_counter<my_string> s(new my_string("Hello world"));
     s.print();
-    {
+    {   
+        // Create a reference counter 't' and initialize it with 's'
         ref_counter<my_string> t = s;
         s.print();
         t.print();

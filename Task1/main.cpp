@@ -16,5 +16,4 @@ int main()
     }
     s.setChar(1, 'E');
     s.print();
-    
 }
