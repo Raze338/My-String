@@ -47,6 +47,10 @@ public:
     through the ref_counter object.*/
     T *operator->() { return data; }
 
+    // Dereference Operator
+    /*Allows for dereferencing the data being given*/
+    T* operator*() { return *data; }
+
     // Destructor
     /*/*Destructor for freeing up memory. 
     Check if he decrement of the refcount is == 0,
@@ -58,15 +62,14 @@ public:
             delete data;
             delete refcount;
         }
-    };
+    }
 
     // print function
     /*Function to print 'refcount'.*/
     void print()
     {
-        data->print();
-        std::cout << " " << "[" << *refcount << "]" << std::endl;
-    };
+        std::cout << *data << " [" << *refcount << "]" << std::endl;
+    }
 
 private:
     T *data; // Poiner to object

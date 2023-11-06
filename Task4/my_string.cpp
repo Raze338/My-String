@@ -43,6 +43,10 @@ my_string &my_string::operator=(my_string const &s)
 /*Destructor for freeing up memory.*/
 my_string::~my_string() {}
 
+std::ostream& operator<<(std::ostream& os, const my_string& obj) {
+    os << obj.data;
+    return os;
+}
 
 // getChar function
 /*Function to return character in desired index.
