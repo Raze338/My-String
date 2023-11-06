@@ -11,7 +11,7 @@ my_string::my_string() : data(nullptr), refcount(new int(1)) {}
 
 // Constructor Overload
 /*Allocate memory to 'data' and allocate memory
-to refcount, and copy the string 'message' into 'data'.*/
+to 'refcount', and copy the string 'message' into 'data'.*/
 my_string::my_string(const char *message)
 {
     data = new char[strlen(message) + 1];
@@ -53,7 +53,7 @@ my_string &my_string::operator=(my_string const &s)
 
 // Destructor
 /*Destructor for freeing up memory. 
-Check if he decrement of the refcount is == 0,
+Check if the decrement of the 'refcount' is == 0,
 and if it is at 0, then delete 'data' and the 'refcount'of
 the object.*/
 my_string::~my_string()

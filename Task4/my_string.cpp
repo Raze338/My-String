@@ -41,8 +41,11 @@ my_string &my_string::operator=(my_string const &s)
 
 // Destructor
 /*Destructor for freeing up memory.*/
+
 my_string::~my_string() {}
 
+// Output Operator
+/*Overload the output operator to allow the printing of 'my_string' objects into a stream*/
 std::ostream& operator<<(std::ostream& os, const my_string& obj) {
     os << obj.data;
     return os;

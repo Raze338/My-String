@@ -22,7 +22,7 @@ my_string::my_string(const char *message)
 // Copy Constructor
 /*Create new object from the existing one, and share
 the 'data' pointer with the source object (Shallow copy),
-and doing the same for refcount, as well as incrementing refcount.*/
+and doing the same for 'refcount', as well as incrementing 'refcount'.*/
 my_string::my_string(my_string const &other) : data(other.data), refcount(other.refcount)
 {
     (*refcount)++;
@@ -30,7 +30,7 @@ my_string::my_string(my_string const &other) : data(other.data), refcount(other.
 
 // Copy Assignment Operator
 /*Copy Assignment operator for assigning one object to another.
-check for self-assignemnt, and if not,  then if decrement of 
+check for self-assignemnt, and if not, then if decrement of 
 'refcount' is == 0, delete data and refcount of object. Then share
 'data' pointer with this object (Shallow copy), and increment 'refcount'.*/
 my_string &my_string::operator=(my_string const &s)
@@ -51,7 +51,7 @@ my_string &my_string::operator=(my_string const &s)
 
 // Destructor
 /*Destructor for freeing up memory. 
-Check if he decrement of the refcount is == 0,
+Check if the decrement of the 'refcount' is == 0,
 and if it is at 0, print refcount to showcase it 
 when it is at '0', then delete 'data' and the 'refcount' of the object.*/
 my_string::~my_string()
