@@ -2,8 +2,8 @@
 #include <iostream>
 #include "my_string.hpp"
 
-int main()
-{
+int main() {
+
     my_string s("Hello world");
     s.print();
     {
@@ -16,6 +16,4 @@ int main()
     }
     s.setChar(1, 'E');
     s.print();
-    
-    
 }

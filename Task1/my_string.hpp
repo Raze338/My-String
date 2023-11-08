@@ -1,6 +1,7 @@
 #pragma once
 
 class my_string {
+
 public:
     my_string();                            /* Default Constructor */
     my_string(const char*);                 /* Constructor Overload */

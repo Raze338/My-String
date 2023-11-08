@@ -2,6 +2,7 @@
 #include <iostream>
 
 class my_string {
+    
 public:
     my_string();                            /* Default Constructor */
     my_string(const char*);                 /* Constructor Overload */
@@ -12,7 +13,6 @@ public:
 
     char getChar(const int) const;          /* getChar function */
     void setChar(const int, const char&);   /* setChar function */
-    void print() const;                     /* print function */
 
 private:
     char* data;                             /* String variable */
