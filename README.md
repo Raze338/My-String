@@ -370,7 +370,7 @@ Task4 has been tested with a variety of data types to prove it's functionality.
 ~~~ruby
 int main() {
 
-    Create a reference counter 's' holding a new 'my_string' object
+    // Create a reference counter 's' holding a new 'my_string' object
     ref_counter<my_string> s(new my_string("Hello world")); //Use of Default Constructor
     ref_counter<my_string> u = ref_counter<my_string>(new my_string("Hello world")); //Use of Copy Assignment Operator
 
