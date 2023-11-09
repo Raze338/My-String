@@ -1,6 +1,6 @@
 # Advanced Systems Programming 
 
-This project is associated with the "UFCFWR-15-3 Advanced Systems Programming" course Worksheet-1, Tasks 1-4.
+This Repo is associated with the "UFCFWR-15-3 Advanced Systems Programming" course Worksheet-1, Tasks 1-4.
 
 ## Table of Contents
 
@@ -35,7 +35,7 @@ This project is associated with the "UFCFWR-15-3 Advanced Systems Programming" c
 
 ## About
 
-This project is focused on various aspects of C++ programming, including dynamic class creation, the use of pointers in C++ and basic template usage.
+This worksheet is focused on various aspects of C++ programming, including dynamic class creation, the use of pointers in C++ and basic template usage.
 
 ## Getting Started
 
@@ -47,7 +47,7 @@ $ clang++ my_string.cpp main.cpp -o main; ./main
 ~~~
 
 ## Reference Counting
-The project introduces the concept of reference counting, a method for automatic memory management. Reference counting keeps a counter with each object, indicating the number of references that exist to the object. When a pointer is copied, the count is incremented, and when a pointer goes out of scope or is reset, the count is decremented. When the count reaches zero, the object is deleted, as it is no longer in use. =====
+The worksheet introduces the concept of reference counting, a method for automatic memory management. Reference counting keeps a counter with each object, indicating the number of references that exist to the object. When a pointer is copied, the count is incremented, and when a pointer goes out of scope or is reset, the count is decremented. When the count reaches zero, the object is deleted, as it is no longer in use.
 
 ## Tasks
 
@@ -60,7 +60,9 @@ Default Constructor
 ~~~ruby
 my_string::my_string() : data(nullptr) {}
 ~~~
-This line of code is used to initialise the string with a nullptr. =====
+This line of code is used to initialise the string with a nullptr. Initializing 'data' as a nullptr serves the purpose of avoiding the pointer from having an unpredictable or random memory address if the pointer is not immediately assigned a memory address, which could cause issues such as crashes or unidentified behaviors.
+
+This way when it is assigned an actual memory address (dynamically allocated using 'new' or by copying another string) to 'data', it can check whether it's still a nullptr to determine if it should deallocate the memory to 'data'.
 ________________________________________________________________________________________________
 
 Constructor Overload
@@ -71,7 +73,7 @@ my_string::my_string(const char *message) {
     strcpy(data, message);
 }
 ~~~
-This block of code is used to allocate memory to 'data' and copy the string 'message' into it. =====
+This block of code is used to dynamically allocate memory to 'data' and copy the string 'message' into it. The length of the string is evaluated using the 'strlen' fucntion, and adding 1 to it accounts for the null terminator character at the end of the string.
 ________________________________________________________________________________________________
 
 Copy Constructor
@@ -219,10 +221,10 @@ Default Constructor
 ~~~ruby
 my_string::my_string() : data(nullptr), refcount(new int(1)) {}
 ~~~
-This line of code is used to initialise the string with a nullptr, allocating memory to 'refcount' and setting 'refcount' to 1. =====
+This line of code is similar to the Default Constructor in Task1, with an addition to initialising a 'refcount' that is dynamically allocated memory to, as well as setting it with the value of '1'. This indicates that one reference to the object exists after its' creation. 
 ________________________________________________________________________________________________
 
-Constructor Overload
+Constructor Overload 
 ~~~ruby
 my_string::my_string(const char *message) {
 
@@ -231,7 +233,7 @@ my_string::my_string(const char *message) {
     strcpy(data, message);
 }
 ~~~
-This block of code is used to allocate memory to 'data' and 'refcount', and setting 'refcount' to 1, which indicates one reference to the object, and copy the string 'message' into 'data'. ===
+This block of code is similar to the Constructor Overload in Task1, with an addition to initialising a 'refcount' that is dynamically allocated memory to, as well as setting it with the value of '1'. This indicates that one reference to the object exists after it has been created.
 ________________________________________________________________________________________________
 
 Copy Constructor
@@ -278,7 +280,7 @@ my_string::~my_string() {
     }
 }
 ~~~
-This block of code is responsible for freeing up memory when an object has no reference. It checks if the 'refcount' of the object is 0, in which case it would have the 'data' and the 'refcount' to the object deleted. This ultimately avoids memory leaks from objects that have no reference but still exist within memory. =====
+This block of code is responsible for freeing up memory when an object is destroyed. It checks if the 'refcount' of the object is 0, and if it is 0, it would delete both the 'data' and the 'refcount' of the object. This ultimately helps in preventing memory leaks by deallocating recources when they are no longer in use.
 ________________________________________________________________________________________________
 
 ### Output
@@ -343,7 +345,7 @@ std::ostream &operator<<(std::ostream &os, const my_string &obj) {
     return os;
 }
 ~~~
-This block of code is used to allow the printing of 'my_string' objects into a stream by overloading the '<<' operator.
+This block of code is used to allow the printing of 'my_string' objects into a stream, and allowing for the chaining of multiple output operations together, by overloading the '<<' operator. 
 ________________________________________________________________________________________________
 
 #### 'ref_counter' Temp Class Breakdown
@@ -378,7 +380,7 @@ int main() {
         ref_counter<my_string> t = s;
         s.print();
         t.print();
-        std::cout << s->getChar(1) << std::endl; // 
+        std::cout << s->getChar(1) << std::endl; 
         s.print();
         t.print();
     }

@@ -6,14 +6,14 @@
 
 // Default Constructor
 /*Initialise string with nullptr
-and assign 'refcount' to 1,
+and allocating memory to 'refcount', and assigning it to 1,
 indicating one referece to the object.*/
 my_string::my_string() : data(nullptr), refcount(new int(1)) {}
 
 // Constructor Overload
-/*Allocate memory to 'data' and assign refcount to 1,
-indicating one referece to the object,
-and copy the string 'message' into 'data'.*/
+/*Allocate memory to 'data' and 'refcount', 
+and assign refcount to 1, indicating one referece
+to the object, and copy the string 'message' into 'data'.*/
 my_string::my_string(const char *message) {
 
     data = new char[strlen(message) + 1];
